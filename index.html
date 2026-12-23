@@ -1,786 +1,155 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cumple de Sergio · 16.01</title>
-<meta name="description" content="Abrí tu invitación con la contraseña y confirmá si venís.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b1024">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeRail - Remote Control for Your Coding Agents on Windows, Mac and Phone</title>
+<meta name="description" content="CodeRail is a self-hosted remote control for Claude Code and Codex coding agents. Watch chats, approve actions, open terminals, browse files, check git and preview dev servers from the browser or your phone. One Docker container on your own server.">
+<meta name="keywords" content="coderail, remote control coding agents, claude code remote, codex chats, self-hosted ai agent dashboard, docker agent server, agent client protocol, dev server preview, coding agents on phone, svelte dashboard">
+<meta name="author" content="CodeRail">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6d28d9">
+<link rel="canonical" href="https://github.com/paulettabetter581/CodeRail">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Se viene el cumple de Sergio">
-<meta property="og:description" content="Abrí tu invitación con la contraseña y confirmá si venís.">
-<meta property="og:url" content="https://cumpledesergio.github.io/">
-<meta property="og:image" content="https://cumpledesergio.github.io/vista-previa.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:locale" content="es_AR">
-<link rel="icon" type="image/png" href="icono.png">
-<link rel="apple-touch-icon" href="icono.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<meta property="og:site_name" content="CodeRail">
+<meta property="og:title" content="CodeRail - Control Your Coding Agents From Anywhere">
+<meta property="og:description" content="Self-hosted remote control for Claude Code and Codex: chats, approvals, terminals, files, git and dev-server previews for every computer you own, from the browser or your phone.">
+<meta property="og:url" content="https://github.com/paulettabetter581/CodeRail">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CodeRail - Control Your Coding Agents From Anywhere">
+<meta name="twitter:description" content="One Docker container on your own server gives you chats, approvals, terminals, files, git and previews for every coding agent you run.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CodeRail",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux, Docker",
+  "description": "Self-hosted remote control for your coding agents: Claude Code and Codex chats, approvals, terminals, files, git and dev-server previews for every computer you own, from the browser or your phone.",
+  "url": "https://github.com/paulettabetter581/CodeRail/releases",
+  "downloadUrl": "https://github.com/paulettabetter581/CodeRail/releases",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "keywords": "agent-client-protocol, ai-agents, bun, claude-code, codex, coding-agents, docker, macos, remote-control, self-hosted, svelte"
+}
+</script>
 <style>
-/* Una sola pantalla: #stage es el mazo y cada .s es una historia. Las medidas usan cqh/cqw del mazo. */
-:root{color-scheme:dark;--night:#0b1024;--wine:#4d1128;--wine2:#2a0817;--ivory:#f7eedd;--ink:#201a2c;--soft:#d8ccba;--gold:#c99c4d;--gold2:#f3d99b;--bronze:#80591a;
---foil:linear-gradient(105deg,#b98635 0%,#f8e6b4 22%,#d3a550 42%,#fff3cd 55%,#c08f3e 72%,#f1d796 100%);
---disp:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;--text:Jost,"Century Gothic",Futura,system-ui,sans-serif}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
-body{margin:0;background:radial-gradient(60% 60% at 50% 50%,#1d2850,transparent),var(--night);color:var(--ivory);font:18px/1.45 var(--text);display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
-h1,h2{font-family:var(--disp);font-weight:500;line-height:1.04;margin:0;text-wrap:balance;outline:0}
-h2{font-size:clamp(32px,min(11cqw,6.4cqh),52px)}
-p{margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
-.btn{display:block;width:100%;font:600 18px/1.2 var(--text);color:#2a1c06;background:var(--foil);background-size:220% 100%;padding:16px 24px;border:0;border-radius:3px;text-decoration:none;text-align:center;cursor:pointer;box-shadow:0 6px 16px rgba(40,15,10,.3),inset 0 0 0 1px rgba(255,255,255,.35)}
-.btn:active{transform:translateY(1px)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-h1:focus-visible,h2:focus-visible{outline:0}
-#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
-[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f5f6fa;
+    color: #1f2430;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 16px !important; }
+    .card { padding: 20px 18px !important; }
+    h1 { font-size: 28px !important; }
+    .cta { font-size: 16px !important; padding: 14px 22px !important; }
+  }
 </style>
 </head>
 <body>
-<style>
-#cover{display:none}
-.sealed{overflow:hidden}
-.sealed #cover{display:grid;position:fixed;inset:0;z-index:50;place-content:center;justify-items:center;gap:34px;padding:20px;text-align:center;background:radial-gradient(70% 45% at 50% 50%,#1d2850,transparent),var(--night);transition:opacity .7s}
-#cover.gone{opacity:0;pointer-events:none}
-#cover>p{margin:0;font:italic 500 clamp(28px,7vw,38px)/1.2 var(--disp);transition:opacity .3s}
-#cover small{font:500 17px var(--text);color:var(--gold2)}
-.env{position:relative;width:min(86vw,440px);aspect-ratio:3/2;padding:0;border:0;background:none;cursor:pointer;perspective:1200px;filter:drop-shadow(0 26px 40px rgba(0,0,0,.55))}
-.env>*{position:absolute;inset:0;width:100%;height:100%;display:block}
-.env .back{background:#2f0a19;border-radius:5px}
-.env .letter{inset:15% 12% auto;width:76%;height:80%;z-index:2;background:var(--ivory);color:var(--ink);display:grid;align-content:start;justify-items:center;padding-top:11%;font:500 clamp(32px,9.5vw,46px)/1 var(--disp);box-shadow:inset 0 0 0 6px var(--ivory),inset 0 0 0 7px var(--gold);transition:transform .8s .5s cubic-bezier(.3,.8,.3,1)}
-.env .letter i{font-size:.62em;margin-bottom:.12em;color:#80591a}
-.env .pocket{z-index:3}
-.env .flap{z-index:4;height:62%;transform-origin:top;transition:transform .6s cubic-bezier(.5,0,.4,1),z-index 0s .32s}
-.env .seal{z-index:5;inset:auto;left:50%;top:58%;width:92px;height:92px;margin:-46px;border-radius:50%;display:grid;place-content:center;background:radial-gradient(circle at 34% 28%,#fff0c4,#dcb15f 38%,#a3742a 78%,#7f571b);color:#5b3b0c;font:600 38px/1 var(--disp);box-shadow:0 5px 14px rgba(0,0,0,.45),inset 0 0 0 5px rgba(127,87,27,.28),inset 0 0 0 7px rgba(255,240,196,.5);transition:opacity .25s,transform .25s;animation:beat 2.4s ease-in-out infinite}
-@keyframes beat{50%{transform:scale(1.06)}}
-.open .flap{transform:rotateX(180deg);z-index:1}
-.open .letter{transform:translateY(-46%)}
-.open .seal{opacity:0;transform:scale(1.3);animation:none}
-.open>p,.open>small,.open>form{opacity:0}
-#gate{display:none;width:min(86vw,360px);transition:opacity .3s}
-.locked #gate{display:block}.locked .tap{display:none}.locked #cover{gap:24px}
-#gate label{display:block;margin-bottom:10px;color:var(--gold2)}
-#gate div{display:flex;gap:8px}
-#gate input{flex:1;text-align:center;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
-#gate .btn{width:auto;margin:0;padding:14px 22px}
-.env .letter{visibility:hidden}.open .letter{visibility:visible}
-#gate p{min-height:48px;margin:10px 0 0;font:400 17px/1.4 var(--text);color:#ffb3c4}
-/* Con contraseña pendiente: cadenas, y el sello pasa a ser un candado. */
-.env .chains,.env .shackle{display:none}
-.locked .env .chains{display:block;z-index:4;overflow:visible}
-.locked .env .shackle{display:block;z-index:4;inset:auto;left:50%;top:58%;width:64px;height:60px;margin:-83px 0 0 -32px;transition:transform .25s cubic-bezier(.3,2,.5,1),opacity .25s}
-.locked .env .seal{font-size:0;animation:none}
-.locked .env .seal::before{content:"";width:18px;height:18px;margin:0 auto -5px;border-radius:50%;background:#3a1408}
-.locked .env .seal::after{content:"";width:20px;height:24px;margin:auto;background:#3a1408;clip-path:polygon(36% 0,64% 0,88% 100%,12% 100%)}
-.ch{transition:transform .5s .22s cubic-bezier(.5,0,.8,.5),opacity .4s .32s}
-.unlock .shackle{transform:translateY(-15px)}
-.unlock .ch{opacity:0}
-.unlock .c0{transform:translate(-60px,40px) rotate(-16deg)}.unlock .c1{transform:translate(60px,40px) rotate(12deg)}
-.unlock .c2{transform:translate(-50px,90px) rotate(14deg)}.unlock .c3{transform:translate(50px,90px) rotate(-10deg)}
-.unlock>form{opacity:0}
-.open .shackle{opacity:0}
-.no .env{animation:nope .4s}
-@keyframes nope{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
-</style>
-<div id="cover">
-  <p>Tenés una invitación</p>
-  <button class="env" id="open" type="button" aria-label="Abrir la invitación">
-    <span class="back"></span>
-    <span class="letter"><i>Estás</i>invitado</span>
-    <svg class="pocket" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 4 150 118 0 200z" fill="#571430"/><path d="M300 4 150 118 300 200z" fill="#571430"/><path d="M0 200 138 100q12-9 24 0L300 200z" fill="#6a1a3a"/><path d="M0 200 138 100q12-9 24 0L300 200" fill="none" stroke="#c99c4d" stroke-width=".8"/></svg>
-    <svg class="flap" viewBox="0 0 300 124" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300L162 116q-12 9-24 0z" fill="#7a2044"/><path d="M12 5H288L159 110q-9 7-18 0z" fill="none" stroke="#c99c4d" stroke-width="1"/></svg>
-    <svg class="chains" viewBox="0 0 300 200" aria-hidden="true"><g class="ch c0"><g transform="translate(3 3) rotate(37.5)"><g fill="none" stroke="#1c0510" stroke-opacity=".55" stroke-width="5.500" transform="translate(1 2)"><rect x="2.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="25.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="48.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="71.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="94.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="117.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="140.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="163.0" y="-5.200" width="19" height="10.400" rx="5.200"/><path d="M-7.0 0h14M16.0 0h14M39.0 0h14M62.0 0h14M85.0 0h14M108.0 0h14M131.0 0h14M154.0 0h14M177.0 0h14"/></g><g fill="none" stroke="#c08f3e" stroke-width="3.400"><rect x="2.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="25.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="48.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="71.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="94.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="117.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="140.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="163.0" y="-5.200" width="19" height="10.400" rx="5.200"/></g><g fill="none" stroke="#f3d99b" stroke-width="1.100" transform="translate(0 -.7)"><rect x="2.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="25.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="48.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="71.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="94.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="117.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="140.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="163.0" y="-5.200" width="19" height="10.400" rx="5.200"/></g><path d="M-7.0 0h14M16.0 0h14M39.0 0h14M62.0 0h14M85.0 0h14M108.0 0h14M131.0 0h14M154.0 0h14M177.0 0h14" stroke="#a3742a" stroke-width="4.600" stroke-linecap="round"/><path d="M-7.0 0h14M16.0 0h14M39.0 0h14M62.0 0h14M85.0 0h14M108.0 0h14M131.0 0h14M154.0 0h14M177.0 0h14" stroke="#f8e6b4" stroke-width="1.400" stroke-linecap="round" transform="translate(0 -.9)"/></g></g><g class="ch c1"><g transform="translate(297 3) rotate(142.5)"><g fill="none" stroke="#1c0510" stroke-opacity=".55" stroke-width="5.500" transform="translate(1 2)"><rect x="2.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="25.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="48.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="71.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="94.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="117.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="140.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="163.0" y="-5.200" width="19" height="10.400" rx="5.200"/><path d="M-7.0 0h14M16.0 0h14M39.0 0h14M62.0 0h14M85.0 0h14M108.0 0h14M131.0 0h14M154.0 0h14M177.0 0h14"/></g><g fill="none" stroke="#c08f3e" stroke-width="3.400"><rect x="2.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="25.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="48.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="71.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="94.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="117.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="140.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="163.0" y="-5.200" width="19" height="10.400" rx="5.200"/></g><g fill="none" stroke="#f3d99b" stroke-width="1.100" transform="translate(0 -.7)"><rect x="2.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="25.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="48.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="71.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="94.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="117.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="140.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="163.0" y="-5.200" width="19" height="10.400" rx="5.200"/></g><path d="M-7.0 0h14M16.0 0h14M39.0 0h14M62.0 0h14M85.0 0h14M108.0 0h14M131.0 0h14M154.0 0h14M177.0 0h14" stroke="#a3742a" stroke-width="4.600" stroke-linecap="round"/><path d="M-7.0 0h14M16.0 0h14M39.0 0h14M62.0 0h14M85.0 0h14M108.0 0h14M131.0 0h14M154.0 0h14M177.0 0h14" stroke="#f8e6b4" stroke-width="1.400" stroke-linecap="round" transform="translate(0 -.9)"/></g></g><g class="ch c2"><g transform="translate(3 197) rotate(-28.9)"><g fill="none" stroke="#1c0510" stroke-opacity=".55" stroke-width="5.500" transform="translate(1 2)"><rect x="2.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="25.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="48.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="71.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="94.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="117.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="140.0" y="-5.200" width="19" height="10.400" rx="5.200"/><path d="M-7.0 0h14M16.0 0h14M39.0 0h14M62.0 0h14M85.0 0h14M108.0 0h14M131.0 0h14M154.0 0h14"/></g><g fill="none" stroke="#c08f3e" stroke-width="3.400"><rect x="2.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="25.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="48.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="71.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="94.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="117.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="140.0" y="-5.200" width="19" height="10.400" rx="5.200"/></g><g fill="none" stroke="#f3d99b" stroke-width="1.100" transform="translate(0 -.7)"><rect x="2.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="25.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="48.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="71.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="94.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="117.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="140.0" y="-5.200" width="19" height="10.400" rx="5.200"/></g><path d="M-7.0 0h14M16.0 0h14M39.0 0h14M62.0 0h14M85.0 0h14M108.0 0h14M131.0 0h14M154.0 0h14" stroke="#a3742a" stroke-width="4.600" stroke-linecap="round"/><path d="M-7.0 0h14M16.0 0h14M39.0 0h14M62.0 0h14M85.0 0h14M108.0 0h14M131.0 0h14M154.0 0h14" stroke="#f8e6b4" stroke-width="1.400" stroke-linecap="round" transform="translate(0 -.9)"/></g></g><g class="ch c3"><g transform="translate(297 197) rotate(-151.1)"><g fill="none" stroke="#1c0510" stroke-opacity=".55" stroke-width="5.500" transform="translate(1 2)"><rect x="2.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="25.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="48.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="71.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="94.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="117.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="140.0" y="-5.200" width="19" height="10.400" rx="5.200"/><path d="M-7.0 0h14M16.0 0h14M39.0 0h14M62.0 0h14M85.0 0h14M108.0 0h14M131.0 0h14M154.0 0h14"/></g><g fill="none" stroke="#c08f3e" stroke-width="3.400"><rect x="2.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="25.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="48.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="71.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="94.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="117.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="140.0" y="-5.200" width="19" height="10.400" rx="5.200"/></g><g fill="none" stroke="#f3d99b" stroke-width="1.100" transform="translate(0 -.7)"><rect x="2.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="25.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="48.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="71.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="94.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="117.0" y="-5.200" width="19" height="10.400" rx="5.200"/><rect x="140.0" y="-5.200" width="19" height="10.400" rx="5.200"/></g><path d="M-7.0 0h14M16.0 0h14M39.0 0h14M62.0 0h14M85.0 0h14M108.0 0h14M131.0 0h14M154.0 0h14" stroke="#a3742a" stroke-width="4.600" stroke-linecap="round"/><path d="M-7.0 0h14M16.0 0h14M39.0 0h14M62.0 0h14M85.0 0h14M108.0 0h14M131.0 0h14M154.0 0h14" stroke="#f8e6b4" stroke-width="1.400" stroke-linecap="round" transform="translate(0 -.9)"/></g></g></svg>
-    <svg class="shackle" viewBox="0 0 64 60" aria-hidden="true"><path d="M12 60V28a20 20 0 0 1 40 0v32" fill="none" stroke="#7f571b" stroke-width="11"/><path d="M12 60V28a20 20 0 0 1 40 0v32" fill="none" stroke="#dcb15f" stroke-width="7.500"/><path d="M10.500 60V28A21.500 21.500 0 0 1 32 6.500" fill="none" stroke="#fff0c4" stroke-width="2"/></svg>
-    <span class="seal" id="seal">S</span>
-  </button>
-  <small class="tap">Tocá el sello para abrirla</small>
-  <form id="gate" novalidate>
-    <label for="clave">Abrí el candado con la contraseña</label>
-    <div><input type="text" id="clave" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="30"><button class="btn" type="submit">Abrir</button></div>
-    <p id="gate-e" role="alert"></p>
-  </form>
+<div class="wrap" style="max-width: 900px; margin: 0 auto; padding: 32px 24px 64px;">
+
+  <header style="text-align: center; margin-bottom: 28px;">
+    <h1 style="font-size: 38px; line-height: 1.25; margin: 0 0 14px; color: #171a21; font-weight: 800; letter-spacing: -0.5px;">🚀 CodeRail - Control Your Coding Agents From Anywhere</h1>
+    <p style="font-size: 18px; color: #4a5165; margin: 0 auto 26px; max-width: 680px;">Your coding agents run on your computers. CodeRail gives you one private web page where you can watch them work, approve what they ask, open a terminal, look at files, check git, and preview your dev servers — from a laptop in your bag or a phone in your pocket.</p>
+
+    <a class="cta" href="https://github.com/paulettabetter581/CodeRail/releases" style="display: inline-block; background: linear-gradient(135deg, #6d28d9 0%, #0ea5e9 100%); color: #ffffff; text-decoration: none; font-size: 19px; font-weight: 700; padding: 18px 38px; border-radius: 14px; box-shadow: 0 12px 28px rgba(109, 40, 217, 0.32);">⬇️ Download CodeRail</a>
+
+    <p style="font-size: 15px; color: #6b7280; margin: 16px 0 0;">Visit this link to download the application.</p>
+  </header>
+
+  <section class="card" style="background: #ffffff; border-radius: 16px; padding: 28px 30px; margin-bottom: 22px; box-shadow: 0 6px 22px rgba(23, 26, 33, 0.07);">
+    <h2 style="font-size: 25px; margin: 0 0 14px; color: #171a21; font-weight: 750;">🤔 What Is CodeRail?</h2>
+    <p style="margin: 0 0 12px; color: #374151;">CodeRail is a small program you install once on a server you control. After that, it becomes a control panel for the AI coding helpers running on every computer you own. Those helpers — Claude Code and Codex — are powerful, but they live inside a terminal window on one machine. You have to sit in front of that machine to see what they are doing, answer their questions, or approve their next step.</p>
+    <p style="margin: 0 0 12px; color: #374151;">CodeRail removes that limitation. It connects to your machines, shows you what each agent is doing in a friendly interface, and lets you reply from any browser. When an agent asks "may I run this command?" you can say yes from your phone while you are making coffee.</p>
+    <p style="margin: 0; color: #374151;">Everything runs on your own hardware inside a single Docker container. There is no account to create, no subscription, and no third party looking at your code. CodeRail is built for people who want the convenience of a hosted service with the privacy of a personal server.</p>
+  </section>
+
+  <section class="card" style="background: #ffffff; border-radius: 16px; padding: 28px 30px; margin-bottom: 22px; box-shadow: 0 6px 22px rgba(23, 26, 33, 0.07);">
+    <h2 style="font-size: 25px; margin: 0 0 14px; color: #171a21; font-weight: 750;">✨ What You Can Do With CodeRail</h2>
+    <ul style="margin: 0; padding-left: 22px; color: #374151;">
+      <li style="margin-bottom: 10px;"><strong>Read agent chats live.</strong> Follow a Claude Code or Codex conversation as it happens, on a screen big enough to actually read.</li>
+      <li style="margin-bottom: 10px;"><strong>Approve or reject actions.</strong> When an agent wants to edit a file or run a command, CodeRail shows the request and waits for your answer.</li>
+      <li style="margin-bottom: 10px;"><strong>Open a terminal.</strong> Get a shell on any connected computer without setting up a separate remote login tool.</li>
+      <li style="margin-bottom: 10px;"><strong>Browse files.</strong> Look through folders and open a file to check exactly what your agent changed.</li>
+      <li style="margin-bottom: 10px;"><strong>Check git.</strong> See what is staged, what is modified, and which branch you are on before you commit anything.</li>
+      <li style="margin-bottom: 10px;"><strong>Preview dev servers.</strong> View the local website your project is serving, straight through the CodeRail page.</li>
+      <li style="margin-bottom: 0;"><strong>Manage many machines.</strong> All of your computers appear in one place, so you can jump between them with a single click.</li>
+    </ul>
+  </section>
+
+  <section class="card" style="background: #ffffff; border-radius: 16px; padding: 28px 30px; margin-bottom: 22px; box-shadow: 0 6px 22px rgba(23, 26, 33, 0.07);">
+    <h2 style="font-size: 25px; margin: 0 0 14px; color: #171a21; font-weight: 750;">⬇️ Download and First Setup</h2>
+    <p style="margin: 0 0 14px; color: #374151;">Getting CodeRail is simple. Use the button below to open the official releases page.</p>
+    <p style="margin: 0 0 8px;">
+      <a href="https://github.com/paulettabetter581/CodeRail/releases" style="display: inline-block; background: #171a21; color: #ffffff; text-decoration: none; font-size: 17px; font-weight: 700; padding: 15px 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(23, 26, 33, 0.22);">⬇️ Visit the CodeRail Download Page</a>
+    </p>
+    <p style="margin: 14px 0 0; color: #374151;">Visit this link to download the application. The page lists the available files together with short notes describing each one, so you can pick the item that fits your setup. Keep the page open in a tab while you work through it — you may want to read the notes that come with the version you choose.</p>
+  </section>
+
+  <section class="card" style="background: #ffffff; border-radius: 16px; padding: 28px 30px; margin-bottom: 22px; box-shadow: 0 6px 22px rgba(23, 26, 33, 0.07);">
+    <h2 style="font-size: 25px; margin: 0 0 14px; color: #171a21; font-weight: 750;">🧭 How CodeRail Works</h2>
+    <p style="margin: 0 0 12px; color: #374151;">CodeRail has two parts, and neither one is hard to understand.</p>
+    <p style="margin: 0 0 12px; color: #374151;"><strong>First, the server.</strong> This is the Docker container you run on a machine that is always on — a home server, a small cloud box, or even a spare desktop. It holds the web page you open in your browser and keeps track of every computer that checks in.</p>
+    <p style="margin: 0 0 12px; color: #374151;"><strong>Second, the helper on each computer.</strong> This is a small piece of software that runs next to your coding agents. It reports what the agents are doing and carries your replies back. Because it speaks the Agent Client Protocol, CodeRail can talk to Claude Code and Codex the same way, without special handling for each.</p>
+    <p style="margin: 0; color: #374151;">Once both parts are in place, you simply open the CodeRail address in a browser. You will see your computers listed. Click one, and you are looking at that machine's agents, terminals, files, and previews.</p>
+  </section>
+
+  <section class="card" style="background: #ffffff; border-radius: 16px; padding: 28px 30px; margin-bottom: 22px; box-shadow: 0 6px 22px rgba(23, 26, 33, 0.07);">
+    <h2 style="font-size: 25px; margin: 0 0 14px; color: #171a21; font-weight: 750;">📱 Control From Your Phone</h2>
+    <p style="margin: 0 0 12px; color: #374151;">The CodeRail interface is designed to work on a small screen as well as a large one. Buttons are big enough to tap, the layout stacks cleanly on a narrow display, and the most important information — what your agent is asking, and what it just did — sits at the top where you can reach it quickly.</p>
+    <p style="margin: 0; color: #374151;">This is the part people appreciate most. A long-running task asks for permission while you are away from your desk. You open the page on your phone, read the request in plain language, tap approve, and go back to your day. No remote desktop, no fiddly terminal app, no VPN gymnastics.</p>
+  </section>
+
+  <section class="card" style="background: #ffffff; border-radius: 16px; padding: 28px 30px; margin-bottom: 22px; box-shadow: 0 6px 22px rgba(23, 26, 33, 0.07);">
+    <h2 style="font-size: 25px; margin: 0 0 14px; color: #171a21; font-weight: 750;">🔒 Private and Self-Hosted</h2>
+    <p style="margin: 0 0 12px; color: #374151;">Your source code is yours. CodeRail does not send your files, your conversations, or your terminal output to anyone else. The server runs where you put it, the data stays there, and you decide who can reach it.</p>
+    <p style="margin: 0; color: #374151;">Because it ships as one Docker container, there is nothing extra to install and nothing that quietly updates itself behind your back. You choose when to move to a new version, and you can roll back if you prefer the old one.</p>
+  </section>
+
+  <section class="card" style="background: #ffffff; border-radius: 16px; padding: 28px 30px; margin-bottom: 22px; box-shadow: 0 6px 22px rgba(23, 26, 33, 0.07);">
+    <h2 style="font-size: 25px; margin: 0 0 14px; color: #171a21; font-weight: 750;">🧰 What Is Included</h2>
+    <ul style="margin: 0; padding-left: 22px; color: #374151;">
+      <li style="margin-bottom: 10px;">A single Docker container that serves the whole CodeRail interface.</li>
+      <li style="margin-bottom: 10px;">Support for both Claude Code and Codex through the Agent Client Protocol.</li>
+      <li style="margin-bottom: 10px;">A live chat view with an approval queue for pending actions.</li>
+      <li style="margin-bottom: 10px;">An in-browser terminal, a file browser, and a git status view.</li>
+      <li style="margin-bottom: 10px;">Dev-server previews so you can see your running site without leaving the page.</li>
+      <li style="margin-bottom: 0;">A responsive interface built with Svelte, tested on desktop and mobile browsers.</li>
+    </ul>
+  </section>
+
+  <section class="card" style="background: #ffffff; border-radius: 16px; padding: 28px 30px; margin-bottom: 22px; box-shadow: 0 6px 22px rgba(23, 26, 33, 0.07);">
+    <h2 style="font-size: 25px; margin: 0 0 14px; color: #171a21; font-weight: 750;">❓ Frequently Asked Questions</h2>
+    <p style="margin: 0 0 10px; color: #374151;"><strong>Do I need to know how to program to install CodeRail?</strong> You need to be comfortable opening a download page and following the written steps that come with the version you choose. If you have ever installed a program on a computer, you can handle this.</p>
+    <p style="margin: 0 0 10px; color: #374151;"><strong>Do I have to run it on the same computer as my agents?</strong> No. Many people run the CodeRail server on a machine that stays on all the time and connect their work laptops to it.</p>
+    <p style="margin: 0 0 10px; color: #374151;"><strong>Can I use it with more than one computer?</strong> Yes. That is the main idea. Every machine you connect shows up in one list.</p>
+    <p style="margin: 0 0 10px; color: #374151;"><strong>Does it cost anything?</strong> CodeRail is free to download and run. You provide the server it lives on.</p>
+    <p style="margin: 0; color: #374151;"><strong>Will it slow down my agents?</strong> No. It watches and relays; the heavy work still happens on your own machine.</p>
+  </section>
+
+  <section class="card" style="background: #ffffff; border-radius: 16px; padding: 28px 30px; margin-bottom: 22px; box-shadow: 0 6px 22px rgba(23, 26, 33, 0.07);">
+    <h2 style="font-size: 25px; margin: 0 0 14px; color: #171a21; font-weight: 750;">💬 Getting Help</h2>
+    <p style="margin: 0 0 12px; color: #374151;">If something does not behave the way you expect, the repository is the place to look. There you will find the project description, notes about each release, and a place to report a problem or ask a question. Describing what you were trying to do, what you expected, and what actually happened makes it much easier for someone to help you.</p>
+    <p style="margin: 0; color: #374151;">Before reporting a problem, it is worth checking whether a newer release already addresses it. The download page is always the fastest way to see what has changed.</p>
+  </section>
+
+  <section class="card" style="background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); border-radius: 16px; padding: 32px 30px; margin-bottom: 22px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.28); text-align: center;">
+    <h2 style="font-size: 25px; margin: 0 0 12px; color: #ffffff; font-weight: 750;">🎯 Ready to Get Started?</h2>
+    <p style="margin: 0 auto 22px; color: #cbd5e1; max-width: 560px;">One download, one container, and every coding agent you run becomes reachable from any browser you have.</p>
+    <a href="https://github.com/paulettabetter581/CodeRail/releases" style="display: inline-block; background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); color: #ffffff; text-decoration: none; font-size: 18px; font-weight: 700; padding: 17px 36px; border-radius: 13px; box-shadow: 0 12px 26px rgba(239, 68, 68, 0.32);">⬇️ Download CodeRail Now</a>
+    <p style="margin: 16px 0 0; color: #94a3b8; font-size: 15px;">Visit this link to download the application.</p>
+  </section>
+
+  <footer style="text-align: center; color: #6b7280; font-size: 14px; padding-top: 12px;">
+    <p style="margin: 0 0 6px;">CodeRail — self-hosted remote control for Claude Code and Codex.</p>
+    <p style="margin: 0;">Built with Docker and Svelte. Runs on your own server.</p>
+  </footer>
+
 </div>
-<script>
-// Huella de la contraseña (SHA-256). Para cambiarla hay que cambiar también la de la planilla.
-const CLAVE_OK = "c5b248956df19fd1cc7517df67500338b4bfc036ba1124d0d4e7d6b34bbc7420";
-// El sobre aparece una vez por visita, y siempre que falte la contraseña en este teléfono.
-{
-  const root = document.documentElement.classList;
-  let ok = false, visto = false;
-  try { ok = localStorage.getItem("cumple-ok") === CLAVE_OK; visto = !!sessionStorage.getItem("sobre"); } catch {}
-  if (!ok) root.add("sealed", "locked"); else if (!visto) root.add("sealed");
-}
-</script>
-
-<style>
-#stage{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.s{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:44px 26px 66px;background:var(--night);transition:transform .5s cubic-bezier(.3,.75,.3,1),visibility .5s,filter .5s;transform-origin:50% 100%}
-.s.drag{transition:none}
-.in{margin:auto;width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(10px,2.4cqh,22px)}
-.s.on .in>*{animation:rise .6s both cubic-bezier(.2,.8,.3,1)}
-.s.on .in>:nth-child(2){animation-delay:.1s}.s.on .in>:nth-child(3){animation-delay:.2s}.s.on .in>:nth-child(n+4){animation-delay:.3s}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}}
-/* Barritas de progreso y botones: siempre visibles, por encima de las historias. */
-#bars{position:absolute;z-index:40;top:0;left:12px;right:12px;display:flex;gap:4px;color:var(--ivory)}
-#bars button{flex:1;height:34px;padding:0;border:0;background:none}
-#bars button::before{content:"";display:block;height:4px;border-radius:2px;background:currentColor;opacity:.32;transition:opacity .3s}
-#bars button.y::before{opacity:1}
-#nav{position:absolute;z-index:40;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 20px 8px;color:var(--gold2)}
-#nav button{min-height:52px;min-width:110px;padding:0 6px;border:0;background:none;font-weight:500;text-align:left}
-#nav button:last-child{text-align:right}
-#nav button:disabled{visibility:hidden}
-.dark~#bars,.lightnav~#nav{color:var(--wine)}
-.arrow{display:none}
-@media(min-width:700px){#stage{width:min(460px,calc((100dvh - 40px)*.6));min-width:400px;height:calc(100dvh - 40px);max-height:880px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
-
-.night{background:radial-gradient(80% 50% at 50% 30%,#27345f,transparent),var(--night)}
-.wine{background:radial-gradient(90% 55% at 50% 42%,#8a2348,transparent),linear-gradient(var(--wine),var(--wine2))}
-.paper{background:var(--ivory);color:var(--ink)}
-.dust i{position:absolute;border-radius:50%;background:radial-gradient(circle,#f8e2a8,rgba(217,181,106,0) 70%);animation:tw ease-in-out infinite alternate}
-@keyframes tw{from{opacity:.1}to{opacity:.85}}
-
-/* Las que pueden crecer se deslizan por dentro, sin pisar los botones de abajo. */
-.long .in{max-height:100%;overflow:hidden auto;padding:6px;margin:auto -6px;width:auto;align-self:center;min-width:100%}
-.long .in>*{flex:none}
-
-/* 1 portada */
-.pic{position:relative;width:min(100%,46cqh);aspect-ratio:4/4.9;container-type:inline-size;filter:drop-shadow(0 20px 34px rgba(0,0,0,.5))}
-.poster{position:absolute;inset:0;overflow:hidden;background:radial-gradient(80% 60% at 50% 50%,#8a2348,#4d1128 60%,#2a0817);clip-path:polygon(9% 0,91% 0,91% 3.7%,95.5% 3.7%,95.5% 7.3%,100% 7.3%,100% 92.7%,95.5% 92.7%,95.5% 96.3%,91% 96.3%,91% 100%,9% 100%,9% 96.3%,4.5% 96.3%,4.5% 92.7%,0 92.7%,0 7.3%,4.5% 7.3%,4.5% 3.7%,9% 3.7%)}
-.pic svg{position:absolute;inset:0;width:100%;height:100%}
-.big{position:absolute;left:0;right:0;top:14%;text-align:center;font:600 29cqw/1.2 var(--disp);letter-spacing:-.02em;background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite alternate}
-.big.num{top:7%;font-size:80cqw;line-height:.86}
-@keyframes shine{to{background-position:100% 0}}
-.poster img{position:absolute;left:0;bottom:0;width:100%;display:block;-webkit-user-drag:none;filter:drop-shadow(0 -4px 18px rgba(20,4,12,.55))}
-.poster::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,rgba(30,6,17,.9))}
-.plate{position:absolute;left:50%;bottom:5.2%;transform:translateX(-50%);z-index:2;white-space:nowrap;font:italic 500 7.6cqw/1 var(--disp);color:var(--gold2)}
-h1{font-size:clamp(28px,min(10cqw,6cqh),46px)}
-.hint{color:var(--gold2)}
-
-/* 2 fecha */
-.day{font:500 clamp(28px,5cqh,42px)/1 var(--disp)}
-.n16{font:600 min(66cqw,calc(62cqh - 180px))/.8 var(--disp);letter-spacing:-.03em;padding:.06em .05em .08em;background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.hour{font:500 clamp(24px,4.2cqh,34px)/1 var(--disp);color:var(--gold2);border-block:1px solid var(--gold);padding:12px 26px}
-.count{display:flex;gap:24px;justify-content:center}
-.count div{display:flex;align-items:baseline;gap:6px}
-.count b{font:500 34px/1 var(--disp)}
-.count small{font-size:16px;color:var(--soft)}
-
-/* 3 lugar */
-.house{width:min(100%,46cqh);height:auto;overflow:visible}
-.addr{color:var(--soft);font-size:19px}
-
-/* 4 lo que te espera */
-.foil{background:linear-gradient(160deg,#f6e2ad,#d6a853 55%,#b98635);color:#3a0c1e}
-.foil h2{font-size:clamp(38px,min(16cqw,9cqh),76px);line-height:.95}
-.foil p{font-size:clamp(17px,2.9cqh,20px);font-weight:500}
-.four{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,34cqh)}
-.four svg{width:100%;aspect-ratio:1;background:var(--wine);border-radius:3px;padding:14%}
-
-/* 5 a 8 actividades */
-.act{padding:0;background:var(--ivory);color:var(--ink)}
-.top{flex:1 1 40%;min-height:150px;display:grid;place-items:center;padding:40px 20px 14px;background:var(--k);overflow:hidden;position:relative}
-.top::after{content:"";position:absolute;inset:auto 0 0;height:5px;border-block:1px solid var(--gold);background:var(--ivory)}
-.art{fill:none;stroke:var(--m,#f7eedd);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.top .art{height:100%;max-height:min(270px,34cqh);width:auto;max-width:100%;aspect-ratio:1}
-.art .g{stroke:var(--gold2)}.art .f{fill:var(--m,#f7eedd);stroke:none}.art .h{fill:#e0b765;stroke:none}.art .p{fill:var(--k)}.art .l{stroke:var(--k);stroke-width:1.4}
-.on .top .art{animation:pop .7s cubic-bezier(.2,1.5,.4,1) both}
-@keyframes pop{from{transform:scale(.7) rotate(-10deg);opacity:0}}
-.act .in{flex:0 0 auto;margin:0 auto;padding:18px 24px 66px;gap:clamp(8px,1.8cqh,16px)}
-.q{font-weight:500;color:var(--bronze)}
-.opts{display:flex;gap:8px;width:100%;position:relative}
-.opts label{flex:1 1 0}
-.opts input{position:absolute;opacity:0;pointer-events:none}
-.opts span{display:grid;place-content:center;min-height:54px;border:1px solid var(--wine);border-radius:3px;font:500 17px var(--text);color:var(--wine);white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
-.opts input:checked+span{background:var(--wine);color:var(--ivory)}
-.opts input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
-
-/* 9 jurados */
-#s-jury h2{font-size:clamp(28px,min(9cqw,5.6cqh),42px)}
-#jury{display:grid;gap:10px;width:100%;text-align:left}
-.jbox>label{display:grid;grid-template-columns:50px minmax(0,1fr) 28px;gap:12px;align-items:center;padding:8px 14px 8px 11px;border:1px solid var(--gold);border-radius:4px;background:rgba(255,255,255,.04);cursor:pointer}
-.jbox>label:has(:checked){background:rgba(243,217,155,.16);box-shadow:inset 0 0 0 1px var(--gold2)}
-.jbox>label:has(:disabled){opacity:.6;cursor:not-allowed}
-.jbox svg{width:50px;height:64px}
-.jbox b{display:block;font:500 22px/1.1 var(--disp)}
-.jbox small{display:block;margin-top:3px;font-size:15px;line-height:1.25;color:var(--soft)}
-.jbox input{appearance:none;width:28px;height:28px;margin:0;border:1.5px solid var(--gold2);border-radius:3px;display:grid;place-content:center;cursor:inherit}
-.jbox input:checked{background:var(--gold2)}
-.jbox input:checked::after{content:"";width:8px;height:14px;margin-top:-4px;border:solid #2a1c06;border-width:0 3px 3px 0;transform:rotate(45deg)}
-.note{margin:4px 2px 6px;font-size:16px;color:var(--gold2)}
-.why{margin-top:8px}.why label{display:block;margin-bottom:6px;font-size:16px;color:var(--gold2)}
-textarea,input[type=text]{width:100%;font:17px/1.35 var(--text);padding:13px;border-radius:3px;border:1px solid #b9934f;background:#fffaf0;color:var(--ink);display:block;user-select:text;-webkit-user-select:text}
-textarea{height:74px;resize:none}
-::placeholder{color:#75695a;opacity:1}
-.sub{color:var(--soft);font-size:17px;line-height:1.35}
-
-/* 10 confirmación */
-.paper::before{content:"";position:absolute;inset:38px 11px 60px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-5px;pointer-events:none}
-.paper .sub{color:#554b57}
-.paper .in{padding:10px 8px}
-.paper h2{font-size:clamp(28px,min(9.5cqw,5.6cqh),46px)}
-form{width:100%;text-align:left;display:grid;gap:8px}
-form>label,.ask{font-weight:500;margin-top:6px}
-form .btn{margin-top:10px}
-
-/* 11 resumen: compacto, para que el botón de enviar se vea también en pantallas chicas */
-#s-end h2{font-size:clamp(27px,min(9cqw,5.4cqh),42px)}
-#s-end .in{gap:clamp(8px,2cqh,18px)}
-#sum b{white-space:nowrap}
-.oro{margin-top:-4px;font:italic 500 22px/1.2 var(--disp);text-wrap:balance;color:var(--gold2)}
-#sum{list-style:none;margin:0;padding:0;width:100%;border-top:1px solid rgba(201,156,77,.5)}
-#sum button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:clamp(38px,6.6cqh,46px);padding:4px 2px;border:0;border-bottom:1px solid rgba(201,156,77,.5);background:none;text-align:left;font-size:17px;line-height:1.2}
-#sum b{font-weight:600;color:var(--gold2);text-align:right}
-#sum .no b{color:#ff9db4}
-.wa{background:#11783a;color:#fff}
-.ok{width:100%;padding:12px 14px;border:1px solid var(--gold);border-radius:3px;background:rgba(243,217,155,.12);font-weight:500}
-.ok.bad{border-color:#ff9db4;background:rgba(255,157,180,.1)}
-.btn:disabled{opacity:.7;cursor:wait}
-.two{display:flex;justify-content:space-between;width:100%}
-.again{display:grid;place-items:center;padding:0 4px;border:0;background:none;color:var(--gold2);min-height:44px;text-decoration:underline;text-underline-offset:5px}
-@media(max-width:359px){.opts{gap:5px}.opts span{font-size:14.500px}.s{padding-inline:18px}.act{padding-inline:0}}
-</style>
-
-<main id="stage" aria-roledescription="historias">
-  <section class="s night" data-n="Portada">
-    <div class="dust" aria-hidden="true"></div>
-    <div class="in">
-      <div class="pic">
-        <div class="poster">
-          <svg viewBox="0 0 400 490" preserveAspectRatio="none" aria-hidden="true"><path d="M200 300L900 300M200 300L896 373M200 300L885 446M200 300L866 516M200 300L839 585M200 300L806 650M200 300L766 711M200 300L720 768M200 300L668 820M200 300L611 866M200 300L550 906M200 300L485 939M200 300L416 966M200 300L346 985M200 300L273 996M200 300L200 1000M200 300L127 996M200 300L54 985M200 300L-16 966M200 300L-85 939M200 300L-150 906M200 300L-211 866M200 300L-268 820M200 300L-320 768M200 300L-366 711M200 300L-406 650M200 300L-439 585M200 300L-466 516M200 300L-485 446M200 300L-496 373M200 300L-500 300M200 300L-496 227M200 300L-485 154M200 300L-466 84M200 300L-439 15M200 300L-406 -50M200 300L-366 -111M200 300L-320 -168M200 300L-268 -220M200 300L-211 -266M200 300L-150 -306M200 300L-85 -339M200 300L-16 -366M200 300L54 -385M200 300L127 -396M200 300L200 -400M200 300L273 -396M200 300L346 -385M200 300L416 -366M200 300L485 -339M200 300L550 -306M200 300L611 -266M200 300L668 -220M200 300L720 -168M200 300L766 -111M200 300L806 -50M200 300L839 15M200 300L866 84M200 300L885 154M200 300L896 227" stroke="#e3b767" stroke-opacity=".38" stroke-width="1.1"/></svg>
-          <div class="big" id="big" aria-hidden="true">Sergio</div>
-          <img draggable="false" src="sergio.webp" alt="Sergio, el cumpleañero, sonriendo con anteojos de sol">
-        </div>
-        <svg viewBox="0 0 400 490" preserveAspectRatio="none" fill="none" stroke="#e3b767" aria-hidden="true"><path stroke-width="4" d="M36 2H364V18H382V36H398V454H382V472H364V488H36V472H18V454H2V36H18V18H36z"/><path stroke-width="1.2" d="M44 11H356V26H373V44H389V446H373V464H356V479H44V464H27V446H11V44H27V26H44z"/></svg>
-        <div class="plate">Noche de gala</div>
-      </div>
-      <h1 id="title">Se viene el cumple de&nbsp;Sergio</h1>
-      <p class="hint">Tocá la pantalla para seguir</p>
-    </div>
-  </section>
-
-  <section class="s wine" data-n="Fecha">
-    <div class="in">
-      <h2 class="day">Sábado</h2>
-      <div class="n16">16</div>
-      <p class="day">de enero</p>
-      <p class="hour">21:30 hs</p>
-      <div class="count" aria-label="Faltan">
-        <div><b id="cd-d">--</b><small>días</small></div><div><b id="cd-h">--</b><small>horas</small></div><div><b id="cd-m">--</b><small>min</small></div>
-      </div>
-      <a class="btn cal" target="_blank" rel="noopener">Agregar a mi calendario</a>
-    </div>
-  </section>
-
-  <section class="s night" data-n="Lugar">
-    <div class="dust" aria-hidden="true"></div>
-    <div class="in">
-      <svg class="house" viewBox="0 0 320 230" aria-hidden="true">
-        <circle cx="252" cy="42" r="24" fill="#f3d99b"/><circle cx="262" cy="36" r="21" fill="#1c2749"/>
-        <path d="M0 212h320" stroke="#c99c4d" stroke-width="2"/>
-        <path d="M52 112 160 62l108 50z" fill="#7a2044" stroke="#c99c4d" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M66 112h188v100H66z" fill="#f7eedd"/>
-        <path d="M82 212v-58a17 17 0 0 1 34 0v58zM204 212v-58a17 17 0 0 1 34 0v58zM138 212v-60a22 22 0 0 1 44 0v60z" fill="#e0b765"/>
-        <path d="M99 137v75M221 137v75M82 170h34M204 170h34M160 130v82" stroke="#80591a" stroke-width="2"/>
-        <circle cx="160" cy="92" r="9" fill="#e0b765"/>
-        <path d="M22 212c-16-40-10-84 0-108 10 24 16 68 0 108zM298 212c-16-40-10-84 0-108 10 24 16 68 0 108z" fill="#2c3c70"/>
-        <path d="M22 108q44 44 69 5M298 108q-44 44-69 5" fill="none" stroke="#c99c4d" stroke-width="1.500"/>
-        <g fill="#fff3cd"><circle cx="34" cy="120" r="4"/><circle cx="50" cy="130" r="4"/><circle cx="68" cy="132" r="4"/><circle cx="84" cy="122" r="4"/><circle cx="286" cy="120" r="4"/><circle cx="270" cy="130" r="4"/><circle cx="252" cy="132" r="4"/><circle cx="236" cy="122" r="4"/></g>
-      </svg>
-      <h2>Nos vemos en Quinta La Casona</h2>
-      <p class="addr">Celso Barrios 3490</p>
-      <a class="btn" href="https://maps.app.goo.gl/b3ffZq2k1vSRZCQo7" target="_blank" rel="noopener">Ver en el mapa</a>
-    </div>
-  </section>
-
-  <section class="s foil dark lightnav" data-n="Lo que te espera">
-    <div class="in">
-      <h2>Lo que te espera</h2>
-      <div class="four" id="four" aria-hidden="true"></div>
-      <p>Una noche con música, shows y algunas sorpresas. Todo es voluntario: solo queremos saber qué te pinta.</p>
-    </div>
-  </section>
-
-  <section class="s night long" id="s-jury" data-n="Jurados">
-    <div class="in">
-      <h2>¿Te gusta opinar? Sé&nbsp;jurado</h2>
-      <p class="sub" id="jury-d">Para los concursos y los premios de la noche. Si concursás en algo, no podés ser jurado de eso.</p>
-      <div id="jury"></div>
-    </div>
-  </section>
-
-  <section class="s paper long dark lightnav" id="s-form" data-n="Confirmación">
-    <div class="in">
-      <h2>Confirmá tu asistencia</h2>
-      <form id="f" novalidate>
-        <label for="name">Tu nombre y apellido</label>
-        <input type="text" id="name" autocomplete="name" required>
-        <div class="ask" id="q-asist">¿Vas a venir?</div>
-        <div class="opts" role="radiogroup" aria-labelledby="q-asist">
-          <label><input type="radio" name="asist" id="asist-si" value="Sí, voy"><span>Sí, voy</span></label>
-          <label><input type="radio" name="asist" id="asist-nose" value="Todavía no sé"><span>No sé aún</span></label>
-          <label><input type="radio" name="asist" id="asist-no" value="No puedo"><span>No puedo</span></label>
-        </div>
-        <label for="obs">¿Algo más? (opcional)</label>
-        <textarea id="obs" placeholder="Con quién bailarías, qué canción cantarías, ideas…"></textarea>
-        <button class="btn" type="submit">Ver mi resumen</button>
-      </form>
-    </div>
-  </section>
-
-  <section class="s wine long" id="s-end" data-n="Resumen">
-    <div class="in">
-      <h2 id="end-t">Te esperamos</h2>
-      <p class="oro" id="end-oro" hidden></p>
-      <p class="sub" id="end-sub">Sábado 16 de enero, 21:30 hs.<br>Tocá lo que quieras cambiar.</p>
-      <p class="ok" id="ok" role="status" hidden></p>
-      <ul id="sum"></ul>
-      <button class="btn" type="button" id="send">Enviar mi respuesta</button>
-      <a class="btn wa" id="go" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-      <button class="btn" type="button" id="fix"></button>
-      <div class="two"><a class="again cal" target="_blank" rel="noopener">Agendar la fecha</a><button class="again" type="button" id="again">Ver de nuevo</button></div>
-      <button class="again" type="button" id="other" hidden>Responder por otra persona</button>
-    </div>
-  </section>
-
-  <div id="bars"></div>
-  <div id="nav"><button type="button" id="prev">← Atrás</button><button type="button" id="next">Siguiente →</button></div>
-</main>
-<canvas id="fx" aria-hidden="true"></canvas>
-
-<script>
-{
-// URL de la aplicación web de Google Apps Script que guarda en la planilla (termina en /exec).
-// Vacía = las respuestas se mandan por WhatsApp.
-const PLANILLA = "https://script.google.com/macros/s/AKfycbx888znhHTCOJE2lLS-7IcUzNcN7Eov9r_NqZrEpmBI-pVKF8lRWPDT86Za_JDMZn2d/exec";
-// Número de WhatsApp de respaldo (código de país, sin "+" ni espacios).
-const WHATSAPP = "5493516508768";
-const PARTY = new Date(2027, 0, 16, 21, 30);
-// Edad que cumple. Vacío = la invitación no la menciona. Con un número, por ejemplo "61",
-// aparece en grande detrás de la foto, en el título y en el sello del sobre.
-const EDAD = "";
-const $ = id => document.getElementById(id);
-if (EDAD) {
-  $("big").textContent = $("seal").textContent = EDAD;
-  $("big").classList.add("num");
-  $("title").textContent = "Sergio cumple\u00a0" + EDAD;
-}
-const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-
-const art = {
-  baile: `<path class="g" d="M60 4v18"/><circle class="f" cx="60" cy="64" r="40"/><g class="l"><path d="M60 24v80M20 64h80M25 45h70M25 83h70M37 31h46M37 97h46"/><ellipse cx="60" cy="64" rx="16" ry="40"/><ellipse cx="60" cy="64" rx="30" ry="40"/></g><path class="h" d="M44 45h16v19H44zM60 64h16v19H60zM76 45h13l3 19H76zM30 64h14v19H33zM60 31h13l3 14H60z"/><path class="g" d="M12 22v14M5 29h14M108 92v14M101 99h14M106 18v10M101 23h10"/>`,
-  canto: `<g transform="rotate(28 60 60)"><path class="f" d="M52 58h16l-3 52q-5 5-10 0z"/><rect class="h" x="48" y="52" width="24" height="8" rx="2"/><circle class="p" cx="60" cy="31" r="22"/><path d="M40 22h40M38 31h44M40 40h40M50 11v41M60 9v44M70 11v41"/></g><path class="g" d="M20 30v22M20 30l16-5v21"/><circle class="h" cx="15.500" cy="53" r="5"/><circle class="h" cx="31.500" cy="47" r="5"/><path class="g" d="M98 78v12M92 84h12M18 88v8M14 92h8"/>`,
-  desafios: `<g transform="rotate(-20 60 104)"><rect class="p" x="34" y="22" width="52" height="76" rx="4"/><rect class="g" x="39" y="27" width="42" height="66" rx="2"/></g><g transform="rotate(20 60 104)"><rect class="p" x="34" y="22" width="52" height="76" rx="4"/><rect class="g" x="39" y="27" width="42" height="66" rx="2"/></g><rect class="f" x="34" y="18" width="52" height="80" rx="4"/><rect class="g" x="39" y="23" width="42" height="70" rx="2"/><path class="h" d="M60 38l5.900 12.900 14.100 1.700-10.400 9.600 2.700 13.900L60 69.200 47.700 76.100l2.700-13.900L40 52.600l14.100-1.700z"/>`,
-  brindis: `<path class="g" d="M46 30v10M60 26v14M74 30v10"/><path class="h" d="M46 19q5 6 0 10q-5-4 0-10zM60 14q5.500 7 0 11.500q-5.500-4.500 0-11.500zM74 19q5 6 0 10q-5-4 0-10z"/><rect class="f" x="38" y="40" width="44" height="24" rx="3"/><rect class="f" x="26" y="66" width="68" height="34" rx="3"/><path class="l" stroke-width="2" d="M38 48q5.500 9 11 0q5.500 9 11 0q5.500 9 11 0q5.500 9 11 0"/><path class="g" d="M26 76q5.667 11 11.333 0q5.667 11 11.333 0q5.667 11 11.333 0q5.667 11 11.333 0q5.667 11 11.333 0q5.667 11 11.333 0" stroke-width="2.500" style="stroke:#c08f3e"/><path class="g" d="M16 104h88"/><path class="g" d="M14 34v12M8 40h12M106 30v12M100 36h12M12 72v8M8 76h8M108 70v8M104 74h8"/><circle class="h" cx="24" cy="54" r="2.500"/><circle class="h" cx="97" cy="54" r="2.500"/><circle class="h" cx="28" cy="20" r="2.500"/><circle class="h" cx="92" cy="17" r="2.500"/>`
-};
-
-const acts = [
-  {id:"baile", name:"Concurso de baile", k:"#4d1128", d:"Armá pareja y bailá lo que tire el DJ: disco, rock, cuarteto… ¡y un mix sorpresa!"},
-  {id:"canto", name:"Concurso de canto · Karaoke", k:"#17224a", d:"Agarrá el micrófono y cantá tu tema favorito, solo o a dúo. Hay jurado y premios."},
-  {id:"desafios", name:"Desafíos de la fiesta", k:"#7a2044", d:"Te damos una tarjeta con 5 desafíos divertidos para cumplir durante la noche, con un compañero que saca las fotos."}
-];
-// Pantalla de cierre de las actividades: no pregunta nada y cambia según lo que eligió cada uno.
-const brindis = {id:"brindis", k:"#4d1128"};
-const cierres = { // por actividades con "Me prendo"
-  "": ["¡Te toca alentar!", "No te anotaste en nada, así que contamos con vos para ser la mejor hinchada de la noche: a brindar, bailar y hacer barra a los demás."],
-  "baile": ["¡A sacarle brillo a la pista!", "Te anotaste en el concurso de baile: andá eligiendo pareja y practicando los pasos."],
-  "canto": ["¡Andá afinando la voz!", "Te anotaste en el concurso de canto: elegí bien tu tema, que el micrófono te espera."],
-  "desafios": ["¡Desafíos aceptados!", "Te espera una tarjeta con 5 desafíos y un compañero para las fotos."],
-  "baile,canto": ["¡Pista y micrófono!", "Te anotaste en baile y en canto: guardá aire para las dos cosas."],
-  "baile,desafios": ["¡A bailar y a cumplir!", "Te anotaste en baile y en los desafíos: elegí pareja y prepará la cámara."],
-  "canto,desafios": ["¡A cantar y a cumplir!", "Te anotaste en canto y en los desafíos: elegí tu tema y prepará la cámara."],
-  "baile,canto,desafios": ["¡Te anotaste en todo!", "Baile, canto y desafíos: vas a ser el alma de la fiesta."]
-};
-const corto = {baile:"el baile", canto:"el canto", desafios:"los desafíos"};
-const lista = ids => ids.map(i => corto[i]).join(", ").replace(/, ([^,]*)$/, " y $1");
-function cierre() {
-  const si = acts.map(a => a.id).filter(i => answer(i) === "si"), tal = acts.map(a => a.id).filter(i => answer(i) === "tal");
-  let [t, d] = cierres[si.join()];
-  if (!si.length && tal.length) [t, d] = ["¡Dale, animate!", `Pusiste "Tal vez" en ${lista(tal)}: ¡ojalá te sumes!`];
-  // Dibujo: lo que eligió. La torta queda solo para quien no se anotó en nada.
-  const ids = si.length ? si : tal;
-  const pos = [[], [[0, 0, 1]], [[-2, -2, .6], [53, 51, .58]], [[30, -2, .52], [-3, 56, .52], [61, 56, .52]]][ids.length];
-  const dib = ids.map((id, n) => `<g transform="translate(${pos[n][0]} ${pos[n][1]}) scale(${pos[n][2]})">${art[id]}</g>`).join("") || art.brindis;
-  return {t, d, dib, clave: si.join() + "|" + tal.join()};
-}
-const opts = [["si","Me prendo"],["tal","Tal vez"],["no","Paso"]];
-// "contra": la actividad en la que no se puede concursar si se es jurado.
-const jury = [
-  {id:"jdance", n:"Jurado de baile", contra:"baile", d:"Puntúa ritmo, creatividad y actitud."},
-  {id:"jmusic", n:"Jurado de canto", contra:"canto", d:"Puntúa voz, show y conexión con el público."},
-  {id:"jvip", n:"Jurado de la fiesta", contra:"desafios", d:"Mira toda la noche y elige los premios especiales."}
-];
-const answer = id => (document.querySelector(`input[name=${id}]:checked`) || {}).value;
-const label = v => (opts.find(o => o[0] === v) || [, "Sin responder"])[1];
-const draw = a => `<svg class="art" viewBox="0 0 120 120" aria-hidden="true">${art[a.id]}</svg>`;
-
-$("four").innerHTML = [...acts, brindis].map(a => `<div style="--k:#4d1128">${draw(a)}</div>`).join("");
-$("s-jury").insertAdjacentHTML("beforebegin", acts.map(a => `
-  <section class="s act lightnav" id="s-${a.id}" data-n="${a.name}" style="--k:${a.k}">
-    <div class="top">${draw(a)}</div>
-    <div class="in">
-      <h2>${a.name}</h2><p>${a.d}</p>
-      <div class="q" id="q-${a.id}">¿Te interesa?</div>
-      <div class="opts" role="radiogroup" aria-labelledby="q-${a.id}">
-        ${opts.map(([v,l]) => `<label><input type="radio" name="${a.id}" id="${a.id}-${v}" value="${v}"><span>${l}</span></label>`).join("")}
-      </div>
-    </div>
-  </section>`).join("") + `
-  <section class="s act lightnav" id="s-brindis" data-n="Brindis" style="--k:${brindis.k}">
-    <div class="top">${draw(brindis)}</div>
-    <div class="in"><h2 id="br-t"></h2><p id="br-d"></p></div>
-  </section>`);
-
-// Guiño: la paleta de puntaje es una pala de pádel.
-const huecos = [[33,9.5],[24,11.500],[42,11.500],[16.500,17],[49.500,17],[17,43],[49,43],[25,46.500],[41,46.500],[33,47.500]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.700"/>`).join("");
-const paddle = n => `<svg viewBox="0 0 66 84" aria-hidden="true"><path d="M33 2C51 2 62 14 62 29c0 13-9 21-20 26l-3.500 7h-11L24 55C13 50 4 42 4 29 4 14 15 2 33 2z" fill="#f7eedd" stroke="#c99c4d" stroke-width="2.500"/><path d="M29.500 53.500h7L33 60z" fill="#141c3c" stroke="#c99c4d"/><g fill="#c99c4d">${huecos}</g><path d="M28.500 62h9v17a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2z" fill="#c99c4d"/><path d="M28.500 68l9-3M28.500 73l9-3M28.500 78l9-3" stroke="#80591a" stroke-width="1.300"/><text x="33" y="38" text-anchor="middle" font-family="Bodoni Moda,Didot,Georgia,serif" font-size="26" font-weight="600" fill="#4d1128">${n}</text></svg>`;
-$("jury").innerHTML = jury.map((j, i) => `
-  <div class="jbox">
-    <p class="note" id="${j.id}-n" hidden></p>
-    <label>${paddle([10, 9, 10][i])}<span><b>${j.n}</b><small>${j.d}</small></span><input type="checkbox" id="${j.id}"></label>
-    <div class="why" id="${j.id}-w" hidden>
-      <label for="${j.id}-t">¿Por qué serías un buen ${j.n.toLowerCase()}?</label>
-      <textarea id="${j.id}-t" placeholder="Tu experiencia, tus dotes o una razón divertida"></textarea>
-    </div>
-  </div>`).join("");
-jury.forEach(j => $(j.id).addEventListener("change", e => {
-  $(j.id + "-w").hidden = !e.target.checked;
-  if (e.target.checked) $(j.id + "-t").focus();
-}));
-// Quien concursa en algo no puede ser jurado de eso.
-function syncJury() {
-  jury.filter(j => j.contra).forEach(j => {
-    const clash = answer(j.contra) === "si", box = $(j.id);
-    box.disabled = clash;
-    if (clash) box.checked = false;
-    box.closest(".jbox").style.order = clash ? 1 : 0; // los que no puede elegir, al final
-    $(j.id + "-w").hidden = !box.checked;
-    $(j.id + "-n").hidden = !clash;
-    $(j.id + "-n").textContent = `${j.contra === "desafios" ? "Ya te anotaste en los desafíos, y este jurado los valida" : "Ya te anotaste para concursar en " + j.contra}.`;
-  });
-  $("jury-d").textContent = jury.every(j => $(j.id).disabled)
-    ? "Te anotaste en todo, así que esta vez te toca concursar y que te puntúen los demás."
-    : "Para los concursos y los premios de la noche. Si concursás en algo, no podés ser jurado de eso.";
-}
-
-document.querySelectorAll(".dust").forEach(d => d.innerHTML = Array.from({length:26}, (_, i) => {
-  const w = 3 + (i * 7) % 11;
-  return `<i style="left:${(i * 37) % 100}%;top:${(i * 53) % 100}%;width:${w}px;height:${w}px;opacity:.45;animation-duration:${2 + i % 4}s;animation-delay:-${(i * .7) % 3}s"></i>`;
-}).join(""));
-
-// Papelitos dorados
-const fx = $("fx"), cx = fx.getContext("2d");
-let bits = [], running = false, before = 0;
-const rnd = (a, b) => a + Math.random() * (b - a);
-// Explosión desde un punto, lluvia desde arriba y algunas pelotitas de pádel que pican abajo.
-function burst(x, y, n = 130) {
-  if (calm) return;
-  const r = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight;
-  fx.width = W * r; fx.height = H * r;
-  cx.setTransform(r, 0, 0, r, 0, 0);
-  const tones = ["#f8e6b4", "#e0b04f", "#fff3cd", "#c9953c", "#d8447a"];
-  const paper = i => ({w: rnd(6, 11), h: rnd(10, 17), a: rnd(0, 6.3), s: rnd(-.14, .14), f: rnd(0, 6.3), c: tones[i % 5], l: rnd(260, 340)});
-  for (let i = 0; i < n; i++) { const a = rnd(0, 6.3), v = rnd(4, 17); bits.push({...paper(i), x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 7}); }
-  for (let i = 0; i < n * .6; i++) bits.push({...paper(i), x: rnd(0, W), y: rnd(-H * .9, -20), vx: 0, vy: 3});
-  for (let i = 0; i < 9; i++) bits.push({ball: rnd(10, 13), x, y, vx: rnd(-6, 6), vy: rnd(-13, -5), a: 0, s: rnd(-.15, .15), l: rnd(300, 370)});
-  if (!running) { running = true; before = performance.now(); requestAnimationFrame(fall); }
-}
-function fall(now) {
-  // Por tiempo y no por cuadro: se ve igual en pantallas de 60 y de 120 Hz.
-  const W = innerWidth, H = innerHeight, k = Math.min(3, Math.max(.1, (now - before) / 16.7)); before = now;
-  cx.clearRect(0, 0, W, H);
-  bits = bits.filter(b => (b.l -= k) > 0 && b.y < H + 30);
-  for (const b of bits) {
-    cx.save(); cx.globalAlpha = Math.min(1, b.l / 45);
-    b.a += b.s * k;
-    if (b.ball) {
-      b.vy += .32 * k; b.x += b.vx * k; b.y += b.vy * k;
-      if (b.y > H - b.ball && b.vy > 0) { b.y = H - b.ball; b.vy *= -.74; b.vx *= .9; }
-      if ((b.x < b.ball && b.vx < 0) || (b.x > W - b.ball && b.vx > 0)) b.vx *= -.8;
-      cx.translate(b.x, b.y); cx.rotate(b.a); cx.scale(b.ball, b.ball);
-      cx.fillStyle = "#dbe64c"; cx.beginPath(); cx.arc(0, 0, 1, 0, 7); cx.fill(); cx.clip();
-      cx.fillStyle = "rgba(110,125,10,.25)"; cx.beginPath(); cx.arc(.35, .4, 1, 0, 7); cx.arc(-.1, -.1, .95, 0, 7, true); cx.fill("evenodd");
-      cx.strokeStyle = "#fffdf0"; cx.lineWidth = .16;
-      cx.beginPath(); cx.arc(-1.15, 0, .85, -1.2, 1.2); cx.stroke(); cx.beginPath(); cx.arc(1.15, 0, .85, 1.94, 4.34); cx.stroke();
-    } else {
-      const d = Math.pow(.965, k);
-      b.vx *= d; b.vy = b.vy * d + .115 * k; b.f += .07 * k;
-      b.x += (b.vx + Math.sin(b.f) * .9) * k; b.y += b.vy * k;
-      cx.translate(b.x, b.y); cx.rotate(b.a); cx.scale(1, Math.cos(b.f * 1.7));
-      cx.fillStyle = b.c; cx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h);
-    }
-    cx.restore();
-  }
-  running = bits.length > 0;
-  if (running) requestAnimationFrame(fall);
-}
-
-// Sobre de entrada
-const root = document.documentElement, cover = $("cover"), rest = [$("stage")];
-let clave = "";
-try { clave = localStorage.getItem("cumple-clave") || ""; } catch {}
-if (root.classList.contains("sealed")) {
-  rest.forEach(e => e.inert = true);
-  let abierto = false;
-  const abrir = () => {
-    if (abierto) return;
-    abierto = true;
-    try { sessionStorage.setItem("sobre", "1"); } catch {}
-    const done = () => { root.classList.remove("sealed", "locked"); rest.forEach(e => e.inert = false); };
-    if (calm) return done();
-    // Primero saltan el candado y las cadenas; después se abre el sobre.
-    const t = root.classList.contains("locked") ? 850 : 0;
-    if (t) cover.classList.add("unlock");
-    setTimeout(() => cover.classList.add("open"), t);
-    setTimeout(() => { cover.classList.add("gone"); burst(innerWidth / 2, innerHeight * .42, 150); }, t + 1450);
-    setTimeout(done, t + 2150);
-  };
-  $("open").addEventListener("click", () => root.classList.contains("locked") ? $("clave").focus() : abrir());
-  $("gate").addEventListener("submit", async e => {
-    e.preventDefault();
-    // Vale en mayúscula o minúscula, con o sin acento y con espacios de más.
-    const v = $("clave").value.normalize("NFD").replace(/[^a-z0-9]/gi, "").toUpperCase();
-    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("cumple-de-sergio:" + v)))].map(b => b.toString(16).padStart(2, "0")).join("");
-    if (h !== CLAVE_OK) {
-      $("gate-e").textContent = v ? "Esa no es. Fijate en el mensaje donde te mandaron la invitación." : "Escribí la contraseña que te pasaron.";
-      cover.classList.remove("no"); void cover.offsetWidth; cover.classList.add("no");
-      $("clave").select();
-      return;
-    }
-    clave = v;
-    try { localStorage.setItem("cumple-ok", h); localStorage.setItem("cumple-clave", v); } catch {}
-    $("gate-e").textContent = "";
-    $("clave").blur();
-    abrir();
-  });
-}
-
-// Calendario: en iPhone, iPad y Mac abre el archivo .ics; en el resto, Google Calendar.
-const CAL = {
-  action: "TEMPLATE", text: "Cumple de Sergio", ctz: "America/Argentina/Cordoba",
-  dates: "20270116T213000/20270117T050000", // inicio / fin (el fin es estimado)
-  location: "Quinta La Casona, Celso Barrios 3490",
-  details: "Noche de gala, 21:30 hs.\nMapa: https://maps.app.goo.gl/b3ffZq2k1vSRZCQo7\nInvitación: https://cumpledesergio.github.io/"
-};
-const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
-document.querySelectorAll(".cal").forEach(a => { a.href = apple ? "cumple-sergio.ics" : "https://calendar.google.com/calendar/render?" + new URLSearchParams(CAL); if (apple) a.removeAttribute("target"); });
-
-// Historias
-const stage = $("stage"), slides = [...document.querySelectorAll(".s")], last = slides.length - 1;
-const where = id => slides.indexOf($("s-" + id));
-let at = 0, back = false, touched = 0, timer;
-$("bars").innerHTML = slides.map((s, i) => `<button type="button" data-go="${i}" aria-label="Ir a ${s.dataset.n}"></button>`).join("");
-
-function place() {
-  slides.forEach((s, i) => {
-    const d = i - at;
-    s.inert = d !== 0;
-    s.classList.toggle("on", d === 0);
-    s.style.zIndex = slides.length - i;
-    s.style.visibility = d < 0 || d > 1 ? "hidden" : "";
-    s.style.transform = d < 0 ? "translateX(-112%) rotate(-9deg)" : d > 0 ? "scale(.93)" : "";
-    s.style.filter = d > 0 ? "brightness(.55)" : "";
-  });
-  [...$("bars").children].forEach((b, i) => b.classList.toggle("y", i <= at));
-  const c = slides[at].classList;
-  $("bars").style.color = c.contains("dark") ? "var(--wine)" : "var(--ivory)";
-  $("nav").style.color = c.contains("lightnav") ? "var(--wine)" : "var(--gold2)";
-  const c1 = cierre(), svg = document.querySelector("#s-brindis .art");
-  if (svg.dataset.c !== c1.clave) {
-    svg.dataset.c = c1.clave; svg.innerHTML = c1.dib;
-    $("br-t").textContent = c1.t; $("br-d").textContent = c1.d;
-  }
-  $("prev").disabled = at === 0;
-  $("next").disabled = at === last;
-  $("next").textContent = back ? "Al resumen →" : acts.some(a => slides[at].id === "s-" + a.id && !answer(a.id)) ? "Saltear →" : "Siguiente →";
-}
-// "back" es verdadero cuando se entró desde el resumen: al responder se vuelve ahí.
-function goTo(i, field) {
-  clearTimeout(timer);
-  i = Math.max(0, Math.min(last, i));
-  if (i === last) { back = false; summary(); }
-  const moved = i !== at;
-  if (moved && document.activeElement) document.activeElement.blur();
-  at = i;
-  place();
-  if (moved) {
-    slides[at].querySelector(".in").scrollTop = 0;
-    // Recién cuando terminó de entrar se le puede dar el foco.
-    const el = $(field) || slides[at].querySelector("h1,h2"), n = at;
-    if (!field) el.tabIndex = -1;
-    setTimeout(() => { if (at === n && !slides[n].contains(document.activeElement)) el.focus({preventScroll: !field}); }, 560);
-    try { sessionStorage.setItem("historia", at); } catch {}
-  }
-}
-const forward = () => goTo(back ? last : at + 1);
-const backward = () => { back = false; goTo(at - 1); };
-$("prev").addEventListener("click", backward);
-$("next").addEventListener("click", forward);
-$("bars").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { back = false; goTo(+b.dataset.go); } });
-
-// Tocar la pantalla: a la izquierda vuelve, en el resto avanza. En las historias con respuestas
-// solo valen los botones y deslizar, para no pasar de largo por un toque errado.
-let sx = null, sy = 0, dx = 0, swiped = 0;
-stage.addEventListener("click", e => {
-  if (Date.now() - swiped < 400 || e.target.closest("button,a,label,input,textarea") || slides[at].querySelector("input,#sum")) return;
-  const r = stage.getBoundingClientRect();
-  (e.clientX - r.left) / r.width < .3 ? backward() : forward();
-});
-stage.addEventListener("pointerdown", () => { touched = Date.now(); });
-stage.addEventListener("touchstart", e => {
-  sx = e.touches.length === 1 && !e.target.closest("textarea,input[type=text]") ? e.touches[0].clientX : null;
-  sy = e.touches[0].clientY; dx = 0;
-}, {passive: true});
-stage.addEventListener("touchmove", e => {
-  if (sx === null) return;
-  const mx = e.touches[0].clientX - sx, my = e.touches[0].clientY - sy;
-  if (!dx && Math.abs(my) > Math.abs(mx) && Math.abs(my) > 8) { sx = null; return; }
-  if (Math.abs(mx) < 8) return;
-  dx = mx;
-  if (dx < 0 && at < last && !calm) {
-    slides[at].classList.add("drag");
-    slides[at].style.transform = `translateX(${dx}px) rotate(${dx / 45}deg)`;
-  }
-}, {passive: true});
-const release = () => {
-  slides.forEach(s => s.classList.remove("drag"));
-  if (sx !== null && Math.abs(dx) > 8) {
-    swiped = Date.now();
-    if (dx < -50) forward(); else if (dx > 50) backward(); else place();
-  }
-  sx = null; dx = 0;
-};
-stage.addEventListener("touchend", release);
-stage.addEventListener("touchcancel", () => { dx = Math.sign(dx) * Math.min(Math.abs(dx), 49); release(); });
-addEventListener("keydown", e => {
-  if (document.documentElement.classList.contains("sealed") || e.target.closest("input,textarea")) return;
-  if (e.key === "ArrowRight") forward();
-  if (e.key === "ArrowLeft") backward();
-});
-
-// Responder una actividad pasa sola a la siguiente (con toque o mouse; con teclado, no).
-stage.addEventListener("click", e => {
-  if (!e.target.matches(".act input")) return;
-  syncJury(); place();
-  if (Date.now() - touched > 1500) return;
-  clearTimeout(timer);
-  timer = setTimeout(forward, 380);
-});
-
-// Lo que escribe cada uno queda guardado en su propio teléfono, con un ID para actualizar su fila.
-const KEY = "cumple-sergio";
-const newId = () => Date.now().toString(36) + "-" + Array.from(crypto.getRandomValues(new Uint8Array(9)), b => b.toString(36).padStart(2, "0")).join("");
-let store = {}, failed = false;
-try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-if (!store.id) store = {id: newId()};
-const fields = [...stage.querySelectorAll("input,textarea")];
-const save = () => {
-  store.form = Object.fromEntries(fields.map(e => [e.id, /radio|checkbox/.test(e.type) ? e.checked : e.value]));
-  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {}
-};
-const fill = form => fields.forEach(e => { const v = form[e.id]; if (/radio|checkbox/.test(e.type)) e.checked = !!v; else e.value = v || ""; });
-if (store.form) fill(store.form);
-
-function payload() {
-  // Si no puede venir, no se mandan actividades ni jurados.
-  const no = answer("asist") === "No puedo";
-  return {
-    id: store.id, nombre: $("name").value.trim(), viene: answer("asist"),
-    actividades: Object.fromEntries((no ? [] : acts).map(a => [a.id, label(answer(a.id))])),
-    jurado: Object.fromEntries(jury.filter(j => !no && $(j.id).checked).map(j => [j.id, $(j.id + "-t").value.trim()])),
-    comentario: $("obs").value.trim()
-  };
-}
-$("send").addEventListener("click", async () => {
-  const btn = $("send"), body = JSON.stringify(payload()), stop = new AbortController(), t = setTimeout(() => stop.abort(), 25000);
-  btn.disabled = true; btn.textContent = "Enviando…";
-  try {
-    // Sin encabezados propios: Apps Script no acepta la consulta previa de CORS.
-    const res = await (await fetch(PLANILLA, {method: "POST", body: JSON.stringify({...JSON.parse(body), clave}), signal: stop.signal})).json();
-    if (!res.ok) throw new Error(res.error);
-    store.sent = body; failed = false; save();
-    if (answer("asist") === "Sí, voy") burst(innerWidth / 2, innerHeight * .4, 150);
-  } catch { failed = true; }
-  clearTimeout(t);
-  btn.disabled = false;
-  summary();
-  (failed ? $("go") : $("end-t")).scrollIntoView({block: "nearest"});
-});
-$("other").addEventListener("click", () => {
-  store = {id: newId()}; failed = false;
-  fill({}); save(); syncJury(); goTo(where("baile"));
-});
-
-// Resumen y mensaje
-function missing() {
-  if (!$("name").value.trim()) return ["Falta tu nombre", where("form"), "name"];
-  if (!answer("asist")) return ["Falta decir si venís", where("form"), "asist-si"];
-  if (answer("asist") === "No puedo") return;
-  const j = jury.find(j => $(j.id).checked && !$(j.id + "-t").value.trim());
-  if (j) return ["Contanos por qué serías buen jurado", where("jury"), j.id + "-t"];
-}
-function summary() {
-  const name = $("name").value.trim(), asist = answer("asist"), no = asist === "No puedo", sel = jury.filter(j => !no && $(j.id).checked), miss = missing();
-  const rows = [
-    ["¿Venís?", asist || "Sin responder", "form"],
-    ...no ? [] : acts.map(a => [a.name.split(" · ")[0], label(answer(a.id)), a.id]),
-    ...no ? [] : [["Jurado", sel.map(j => j.n.replace(/Jurado de (la )?/, "")).join(", ").replace(/^./, c => c.toUpperCase()) || "No", "jury"]]
-  ];
-  $("sum").innerHTML = rows.map(([a, b, id], i) => `<li class="${i === 0 && !asist ? "no" : ""}"><button type="button" data-id="${id}"><span>${a}</span><b>${b}</b></button></li>`).join("");
-  $("end-t").textContent = asist === "No puedo" ? "Gracias por avisarnos" : name ? `Te esperamos, ${name.split(/\s+/)[0]}` : "Te esperamos";
-  const now = JSON.stringify(payload());
-  const saved = PLANILLA && store.sent === now;
-  $("fix").hidden = !miss;
-  $("send").hidden = !!miss || !PLANILLA || saved;
-  $("send").textContent = store.sent ? "Enviar los cambios" : "Enviar mi respuesta";
-  // Guiños de pádel según la asistencia
-  $("end-oro").textContent = {"Sí, voy": "Punto de oro: ¡no faltes!", "Todavía no sé": "La pelota sigue en juego", "No puedo": "Te guardamos la revancha"}[asist] || "";
-  $("end-oro").hidden = !asist;
-  $("go").hidden = !!miss || (!!PLANILLA && !failed);
-  $("other").hidden = !saved;
-  $("ok").hidden = !saved && !failed;
-  $("end-sub").hidden = !$("ok").hidden;
-  $("ok").classList.toggle("bad", failed && !saved);
-  $("ok").textContent = saved ? "¡Recibimos tu respuesta! Si algo cambia, tocalo y volvé a enviarla." : "No pudimos guardarla. Probá de nuevo o mandala por WhatsApp.";
-  if (miss) { $("fix").textContent = miss[0]; return; }
-  const js = sel.map(j => j.n + " (por qué: " + $(j.id + "-t").value.trim() + ")");
-  const obs = $("obs").value.trim();
-  $("go").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent([
-    "Cumple de Sergio · Respuesta de " + name, "",
-    "• ¿Viene?: " + asist,
-    ...no ? [] : acts.filter(a => answer(a.id)).map(a => "• " + a.name + ": " + label(answer(a.id))),
-    ...js.length ? ["• Jurado:\n   - " + js.join("\n   - ")] : [],
-    obs ? "\nComentario: " + obs : ""
-  ].join("\n").trim());
-}
-$("sum").addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) { goTo(where(b.dataset.id)); back = true; place(); } });
-$("fix").addEventListener("click", () => { const m = missing(); if (!m) return summary(); goTo(m[1], m[2]); back = true; place(); });
-$("again").addEventListener("click", () => goTo(0));
-$("f").addEventListener("submit", e => {
-  e.preventDefault();
-  goTo(last);
-});
-["input", "change"].forEach(t => document.addEventListener(t, () => { syncJury(); save(); if (at === last) summary(); }));
-
-const pad = n => String(n).padStart(2, "0");
-const tick = () => {
-  const s = Math.max(0, PARTY - new Date()) / 1000;
-  $("cd-d").textContent = Math.floor(s / 86400);
-  $("cd-h").textContent = pad(Math.floor(s % 86400 / 3600));
-  $("cd-m").textContent = pad(Math.floor(s % 3600 / 60));
-};
-tick(); setInterval(tick, 30000);
-
-// Al recargar en la misma visita se sigue donde estaba.
-try { if (!root.classList.contains("sealed")) at = Math.min(last, +sessionStorage.getItem("historia") || 0); } catch {}
-if (at === last) summary();
-syncJury(); place();
-}
-</script>
-
 </body>
 </html>
